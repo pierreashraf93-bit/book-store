@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Catalog - BookNest</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-root="../" data-page="catalog">
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1 class="page-title">Book Catalog</h1>
+    <p class="page-subtitle">Search all available books.</p>
+
+    <div class="card toolbar">
+
+      <div class="search-field">
+        <label for="search-input">Search (title or author)</label>
+        <input type="text" id="search-input" placeholder="e.g. Austen or JavaScript">
+      </div>
+
+      <button class="btn btn-light" id="reset-filters" type="button">Reset</button>
+    </div>
+
+    <div class="result-count" id="result-count"></div>
+    <div class="book-grid" id="catalog-grid"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <div id="toast-container"></div>
+
+  <!-- main.js must be first; the other files use its helpers -->
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/books.js"></script>
+  <script src="../js/cart.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - BookNest</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-root="../" data-page="admin">
+  <header id="site-header"></header>
+
+  <main class="container">
+
+    <!-- Admin login (FR3): shown when no administrator is logged in -->
+    <div id="admin-login" class="card form-card hidden">
+      <h1>Admin Login</h1>
+      <p class="page-subtitle">You must login to open the dashboard.</p>
+      <div id="admin-login-message"></div>
+      <form id="admin-login-form" novalidate>
+        <div class="form-group">
+          <label for="admin-email">Email</label>
+          <input type="email" id="admin-email" name="email" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input type="password" id="admin-password" name="password" autocomplete="current-password">
+        </div>
+        <button class="btn btn-block" type="submit">Login as Admin</button>
+      </form>
+    </div>
+
+    <!-- Dashboard: shown after a successful admin login -->
+    <div id="admin-dashboard" class="hidden">
+      <h1 class="page-title">Admin Dashboard</h1>
+      <p class="page-subtitle">Manage books, inventory and customer orders.</p>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="stats">Statistics</button>
+        <button class="tab-btn" data-tab="books">Books</button>
+        <button class="tab-btn" data-tab="inventory">Inventory</button>
+        <button class="tab-btn" data-tab="orders">Orders</button>
+      </div>
+
+      <!-- FR20: statistics -->
+      <section class="tab-panel" id="tab-stats">
+        <div class="stats-grid" id="stats-grid"></div>
+      </section>
+
+      <!-- FR14, FR15, FR16: add, edit and delete books -->
+      <section class="tab-panel hidden" id="tab-books">
+        <form class="card" id="book-form" novalidate>
+          <h2 id="book-form-title" style="margin-bottom:14px;">Add New Book</h2>
+          <input type="hidden" name="bookId">
+          <div class="admin-form-grid">
+            <div class="form-group"><label for="b-title">Title</label><input type="text" id="b-title" name="title">
+            </div>
+            <div class="form-group"><label for="b-author">Author</label><input type="text" id="b-author" name="author">
+            </div>
+            <div class="form-group"><label for="b-category">Category</label><input type="text" id="b-category"
+                name="category" placeholder="e.g. History"></div>
+            <div class="form-group"><label for="b-price">Price</label><input type="number" id="b-price" name="price"
+                min="0" step="0.01"></div>
+            <div class="form-group"><label for="b-stock">Stock Quantity</label><input type="number" id="b-stock"
+                name="stockQuantity" min="0" step="1"></div>
+            <div class="form-group"><label for="b-color">Cover Color</label><input type="color" id="b-color"
+                name="color" value="#2c4a7c"></div>
+            <div class="form-group full"><label for="b-desc">Description</label><textarea id="b-desc"
+                name="description"></textarea></div>
+          </div>
+          <button class="btn btn-accent" type="submit">Save Book</button>
+          <button class="btn btn-light hidden" type="button" id="cancel-edit">Cancel Edit</button>
+        </form>
+
+        <div class="card table-wrap" style="margin-top:20px;">
+          <h2 style="margin-bottom:12px;">All Books</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="books-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FR17: inventory -->
+      <section class="tab-panel hidden" id="tab-inventory">
+        <div class="card table-wrap">
+          <h2 style="margin-bottom:6px;">Inventory</h2>
+          <p class="muted" style="margin-bottom:12px;">Type the new stock quantity and click Update. "Only N left" means
+            low stock (5 or less).</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Stock</th>
+                <th>Availability</th>
+                <th>Set new quantity</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FR18, FR19: view all orders and update the status -->
+      <section class="tab-panel hidden" id="tab-orders">
+        <div id="admin-orders"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <div id="toast-container"></div>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/books.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/orders.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+
+</html>

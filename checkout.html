@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - BookNest</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body data-root="../" data-page="checkout">
+
+  <!-- navbar (filled by main.js) -->
+  <header id="site-header"></header>
+
+  <main class="container">
+    <h1 class="page-title">Checkout</h1>
+
+    <!-- shows errors -->
+    <p id="message"></p>
+
+    <!-- Part 1: order summary (filled by JavaScript) -->
+    <div id="summarySection" class="card">
+      <h2>Order Summary</h2>
+      <div class="table-wrap">
+        <table id="cartTable" class="data-table">
+          <thead>
+            <tr>
+              <th>Book</th>
+              <th>Price</th>
+              <th>Quantity</th>
+              <th>Subtotal</th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+      </div>
+      <p><strong>Total: <span id="total">0</span></strong></p>
+      <p class="muted">Payment: Cash on delivery</p>
+    </div>
+
+    <!-- Part 2: shipping form -->
+    <div id="formSection" class="card" style="margin-top: 20px;">
+      <h2>Shipping Details</h2>
+      <form id="checkoutForm">
+
+        <div class="form-group">
+          <label for="fullName">Full name</label>
+          <input type="text" id="fullName">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone number</label>
+          <input type="text" id="phone" placeholder="01012345678">
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input type="text" id="address">
+        </div>
+
+        <div class="form-group">
+          <label for="city">City</label>
+          <input type="text" id="city">
+        </div>
+
+        <button type="submit" class="btn btn-accent">Place Order</button>
+        <a href="cart.html" class="btn btn-light">Back to Cart</a>
+      </form>
+    </div>
+
+    <!-- Part 3: shown after the order is placed -->
+    <div id="confirmation" class="card" hidden>
+      <h2>Thank you! Your order has been placed.</h2>
+      <p>Your order number is: <strong id="orderNumber"></strong></p>
+      <p>You can track it from the <a href="orders.html">My Orders</a> page.</p>
+      <a href="../index.html" class="btn">Back to home</a>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <!-- main.js must be first, checkout.js must be last -->
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/books.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/orders.js"></script>
+  <script src="../js/checkout.js"></script>
+</body>
+
+</html>
